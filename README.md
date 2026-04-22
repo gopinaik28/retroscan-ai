@@ -93,7 +93,8 @@ Phase 1 (Now) → Phase 2 (3 months) → Phase 3 (6 months) → Phase 4 (12 mont
 *Prototype Phase → Sensor Calibration → Fine-tuned specific YOLOv8 Model → National Fleet Integration*
 
 ## 👥 Team
-[Placeholder for team details]
+D.Gopi Naik
+
 
 ## 📄 License
 Built for NHAI 6th Innovation Hackathon 2026.
