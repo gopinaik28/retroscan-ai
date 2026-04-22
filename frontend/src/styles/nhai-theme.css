@@ -1,0 +1,225 @@
+/* ============================================================
+   NHAI RetroScan AI — Official Theme
+   All CSS variables for NHAI orange light theme
+   ============================================================ */
+
+:root {
+  /* --- Backgrounds --- */
+  --bg-primary:       #FFFFFF;   /* pure white — main page background */
+  --bg-surface:       #FFF8F0;   /* warm cream — card backgrounds */
+  --bg-muted:         #F5F5F5;   /* light gray — input fields, table rows */
+  --bg-orange-light:  #FFF3E0;   /* light orange tint — active states */
+
+  /* --- NHAI Brand Colors --- */
+  --color-orange:     #E8500A;   /* NHAI primary orange */
+  --color-orange-dark:#C23D05;   /* darker orange — hover */
+  --color-orange-soft:#FF7043;   /* lighter orange — secondary accents */
+
+  /* --- Status Colors --- */
+  --color-danger:     #C62828;   /* red — critical condition */
+  --color-warning:    #E65100;   /* deep orange — fading condition */
+  --color-success:    #2E7D32;   /* green — good condition */
+
+  /* --- Text --- */
+  --color-text:       #1A1A1A;   /* primary readable text */
+  --color-text-muted: #555555;   /* secondary labels */
+  --color-text-hint:  #888888;   /* placeholder / helper text */
+
+  /* --- Borders --- */
+  --color-border:        #E0E0E0;   /* standard card/input border */
+  --color-border-orange: #FFCCBC;   /* orange-tinted border */
+
+  /* --- Spacing & Shape --- */
+  --radius-card: 12px;
+  --radius-btn:  10px;
+  --radius-chip: 20px;
+
+  /* --- Shadows --- */
+  --shadow-card: 0 1px 4px rgba(0,0,0,0.08);
+  --shadow-hover: 0 4px 16px rgba(232,80,10,0.12);
+  --shadow-btn:   0 2px 8px rgba(232,80,10,0.25);
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+  /* Custom scrollbar — NHAI styled */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-orange) #F5F5F5;
+}
+
+body::-webkit-scrollbar { width: 6px; }
+body::-webkit-scrollbar-track { background: #F5F5F5; }
+body::-webkit-scrollbar-thumb { background: var(--color-orange); border-radius: 3px; }
+
+/* ============================================================
+   Reusable Component Classes
+   ============================================================ */
+
+/* Standard white card */
+.nhai-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Card with cream background */
+.nhai-card-cream {
+  background: var(--bg-surface);
+  border: 1px solid var(--color-border-orange);
+  border-radius: var(--radius-card);
+}
+
+/* Primary orange button */
+.btn-orange {
+  background-color: var(--color-orange);
+  color: #FFFFFF;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 32px;
+  height: 48px;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-orange:hover  { background-color: var(--color-orange-dark); }
+.btn-orange:active { transform: scale(0.98); }
+.btn-orange:disabled {
+  background-color: #FFCCBC;
+  color: #aaa;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Secondary outlined button */
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--color-orange);
+  border: 2px solid var(--color-orange);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0 32px;
+  height: 48px;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline:hover  { background: var(--bg-orange-light); }
+.btn-outline:active { transform: scale(0.98); }
+
+/* Status badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.badge-critical { background: #FFEBEE; color: var(--color-danger); }
+.badge-fading   { background: #FBE9E7; color: var(--color-warning); }
+.badge-good     { background: #E8F5E9; color: var(--color-success); }
+.badge-orange   { background: var(--bg-orange-light); color: var(--color-orange); border: 1px solid var(--color-border-orange); }
+
+/* Form inputs */
+.nhai-input {
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--color-text);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.nhai-input:focus { border: 2px solid var(--color-orange); }
+.nhai-input::placeholder { color: var(--color-text-hint); }
+.nhai-input.error { border-color: var(--color-danger); }
+
+/* Score left-border card variants */
+.score-card-critical {
+  border-left: 4px solid var(--color-danger) !important;
+  background: #FFF5F5 !important;
+}
+.score-card-fading {
+  border-left: 4px solid var(--color-warning) !important;
+  background: #FFF8F5 !important;
+}
+.score-card-good {
+  border-left: 4px solid var(--color-success) !important;
+  background: #F5FFF5 !important;
+}
+
+/* Progress bar */
+.progress-track {
+  background: #F5F5F5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: var(--color-orange);
+  border-radius: 999px;
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+/* Animations */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-spin-slow {
+  animation: spin 0.9s linear infinite;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.45s ease-out forwards;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }

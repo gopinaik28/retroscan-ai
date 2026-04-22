@@ -1,0 +1,26 @@
+# Environment and OS Files
+.DS_Store
+.env
+.venv
+venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+build/
+
+# Application Specific Folders
+uploads/
+frames/
+reports/
+history.json
+
+# Exclude generated bundle zips
+RetroScan_AI_Proposal.zip
+
+# Cache and IDE
+.idea/
+.vscode/
+.pytest_cache/

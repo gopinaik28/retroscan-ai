@@ -1,0 +1,6 @@
+/* Import NHAI official theme variables and component styles */
+@import './styles/nhai-theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
